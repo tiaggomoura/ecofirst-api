@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { $Enums, Category, PaymentMethod, Transaction } from '@prisma/client';
 
 /** Entidade com relações opcionais (caso alguém chame o mapper sem include). */
@@ -75,7 +74,7 @@ export function toListItemDTO(t: TransactionWithRefs): TransactionListItemDTO {
       ? { id: t.paymentMethod.id, name: t.paymentMethod.name }
       : null,
     installmentNumber: t.installmentNumber ?? null,
-    installmentTotal: t.installmentTotal ?? null,
+    installmentTotal: t.installmentTotal ?? null
   };
 }
 
@@ -84,13 +83,13 @@ export function toDetailDTO(t: TransactionWithRefs): TransactionDetailDTO {
   return {
     ...toListItemDTO(t),
     createdAt: toISO(t.createdAt as any),
-    updatedAt: toISO(t.updatedAt as any),
+    updatedAt: toISO(t.updatedAt as any)
   };
 }
 
 /** Mapper específico para Recent Activity */
 export function toRecentActivityItemDTO(
-  t: TransactionWithRefs,
+  t: TransactionWithRefs
 ): RecentActivityItemDTO {
   return {
     id: t.id,
@@ -99,6 +98,6 @@ export function toRecentActivityItemDTO(
     date: toISO(t.date as any),
     type: t.type,
     status: t.status,
-    categoryName: t.category?.name ?? null,
+    categoryName: t.category?.name ?? null
   };
 }

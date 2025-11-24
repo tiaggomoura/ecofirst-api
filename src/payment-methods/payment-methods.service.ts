@@ -1,7 +1,7 @@
 import {
   BadRequestException,
   Injectable,
-  NotFoundException,
+  NotFoundException
 } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreatePaymentMethodDto } from './dto/create-payment-method.dto';
@@ -14,12 +14,12 @@ export class PaymentMethodsService {
   async create(dto: CreatePaymentMethodDto): Promise<CreatePaymentMethodDto> {
     const paymentMethodExistente = await this.prisma.paymentMethod.findFirst({
       where: {
-        name: dto.name,
-      },
+        name: dto.name
+      }
     });
     if (paymentMethodExistente) {
       throw new BadRequestException(
-        'Já existe um método de pagamento com esse nome.',
+        'Já existe um método de pagamento com esse nome.'
       );
     }
     return this.prisma.paymentMethod.create({ data: dto });
@@ -27,10 +27,10 @@ export class PaymentMethodsService {
 
   async update(
     id: number,
-    dto: UpdatePaymentMethodDto,
+    dto: UpdatePaymentMethodDto
   ): Promise<UpdatePaymentMethodDto> {
     const paymentMethod = await this.prisma.paymentMethod.findUnique({
-      where: { id },
+      where: { id }
     });
     if (!paymentMethod)
       throw new NotFoundException('Payment method not found.');
@@ -38,8 +38,8 @@ export class PaymentMethodsService {
     return this.prisma.paymentMethod.update({
       where: { id },
       data: {
-        name: dto.name,
-      },
+        name: dto.name
+      }
     });
   }
 

@@ -30,14 +30,14 @@ export class TransactionRepository {
   async findManyWithFilter(
     where: Prisma.TransactionWhereInput,
     skip: number,
-    take: number,
+    take: number
   ) {
     return this.prisma.transaction.findMany({
       where,
       skip,
       take,
       orderBy: [{ id: 'asc' }, { date: 'desc' }],
-      include: { category: true, paymentMethod: true },
+      include: { category: true, paymentMethod: true }
     });
   }
 
@@ -48,7 +48,7 @@ export class TransactionRepository {
   async findAllOrdered() {
     return this.prisma.transaction.findMany({
       include: { category: true, paymentMethod: true },
-      orderBy: { date: 'desc' },
+      orderBy: { date: 'desc' }
     });
   }
 
@@ -58,18 +58,18 @@ export class TransactionRepository {
     const [items, total] = await Promise.all([
       this.prisma.transaction.findMany({
         where: {
-          date: { gte: from, lte: to },
+          date: { gte: from, lte: to }
         },
         skip,
         take: limit,
         orderBy: { date: 'desc' },
-        include: { category: true, paymentMethod: true },
+        include: { category: true, paymentMethod: true }
       }),
       this.prisma.transaction.count({
         where: {
-          date: { gte: from, lte: to },
-        },
-      }),
+          date: { gte: from, lte: to }
+        }
+      })
     ]);
 
     return {
@@ -77,7 +77,7 @@ export class TransactionRepository {
       total,
       totalPages: Math.ceil(total / limit),
       currentPage: page,
-      pageSize: limit,
+      pageSize: limit
     };
   }
 
@@ -88,7 +88,7 @@ export class TransactionRepository {
     dto: Pick<
       RecentActivityDto,
       'from' | 'to' | 'type' | 'status' | 'description'
-    >,
+    >
   ): Prisma.TransactionWhereInput {
     const where: Prisma.TransactionWhereInput = {};
 
@@ -109,7 +109,7 @@ export class TransactionRepository {
   async markAsPaid(id: number): Promise<void> {
     await this.prisma.transaction.update({
       where: { id },
-      data: { status: $Enums.TransactionStatus.PAGO },
+      data: { status: $Enums.TransactionStatus.PAGO }
     });
   }
 
@@ -117,7 +117,7 @@ export class TransactionRepository {
   async markAsReceived(id: number): Promise<void> {
     await this.prisma.transaction.update({
       where: { id },
-      data: { status: $Enums.TransactionStatus.RECEBIDO },
+      data: { status: $Enums.TransactionStatus.RECEBIDO }
     });
   }
 
@@ -125,7 +125,7 @@ export class TransactionRepository {
   async markAsCanceled(id: number): Promise<void> {
     await this.prisma.transaction.update({
       where: { id },
-      data: { status: $Enums.TransactionStatus.CANCELADO },
+      data: { status: $Enums.TransactionStatus.CANCELADO }
     });
   }
 }

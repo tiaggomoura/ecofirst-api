@@ -5,15 +5,19 @@ import { TransactionsModule } from './transactions/transactions.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { CategoriesModule } from './categories/categories.module';
 import { PaymentMethodsModule } from './payment-methods/payment-methods.module';
+import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
-    TransactionsModule,
     PrismaModule,
+    AuthModule,
+    UsersModule,
+    TransactionsModule,
     CategoriesModule,
-    PaymentMethodsModule,
+    PaymentMethodsModule
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService]
 })
 export class AppModule {}

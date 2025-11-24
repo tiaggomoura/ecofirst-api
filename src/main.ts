@@ -6,7 +6,7 @@ async function bootstrap() {
 
   app.enableCors({
     origin: '*', // permite seu frontend local
-    credentials: true, // se usar cookies/autenticação
+    credentials: true // se usar cookies/autenticação
   });
 
   await app.listen(process.env.PORT ?? 3000);

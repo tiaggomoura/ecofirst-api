@@ -11,13 +11,16 @@ import {
   Post,
   Put,
   Query,
+  UseGuards
 } from '@nestjs/common';
+import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
 import { CreateTransactionDto } from './dto/create-transaction.dto';
 import { FindTransactionsDto } from './dto/find-transactions.dto';
 import { UpdateTransactionDto } from './dto/update-transaction.dto';
 import { TransactionsService } from './transactions.service';
 
 @Controller('transactions')
+@UseGuards(JwtAuthGuard)
 export class TransactionsController {
   constructor(private service: TransactionsService) {}
 
@@ -50,7 +53,7 @@ export class TransactionsController {
     @Query('limit', ParseIntPipe) limit = 10,
     @Query('type') type?: 'RECEITA' | 'DESPESA',
     @Query('status')
-    status?: 'PENDENTE' | 'PAGO' | 'RECEBIDO' | 'CANCELADO',
+    status?: 'PENDENTE' | 'PAGO' | 'RECEBIDO' | 'CANCELADO'
   ) {
     return this.service.findRecentActivity({
       from,
@@ -58,7 +61,7 @@ export class TransactionsController {
       page,
       limit,
       type,
-      status,
+      status
     });
   }
 
@@ -66,18 +69,18 @@ export class TransactionsController {
   async findById(@Param('id', ParseIntPipe) id: number) {
     return this.service.findById(id).then((result) => ({
       ...result,
-      amount: Number(result.amount.toFixed(2)),
+      amount: Number(result.amount.toFixed(2))
     }));
   }
 
   @Put(':id')
   update(
     @Param('id', ParseIntPipe) id: number,
-    @Body() dto: UpdateTransactionDto,
+    @Body() dto: UpdateTransactionDto
   ) {
     return this.service.update(id, dto).then((result) => ({
       ...result,
-      amount: Number(result.amount.toFixed(2)),
+      amount: Number(result.amount.toFixed(2))
     }));
   }
 

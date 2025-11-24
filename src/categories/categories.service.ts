@@ -1,7 +1,7 @@
 import {
   BadRequestException,
   Injectable,
-  NotFoundException,
+  NotFoundException
 } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateCategoryDto } from './dto/create-category.dto';
@@ -15,18 +15,18 @@ export class CategoriesService {
     const categoriaExistente = await this.prisma.category.findFirst({
       where: {
         name: dto.name,
-        type: dto.type,
-      },
+        type: dto.type
+      }
     });
 
     if (categoriaExistente) {
       throw new BadRequestException(
-        'Já existe uma categoria com esse nome e tipo.',
+        'Já existe uma categoria com esse nome e tipo.'
       );
     }
 
     return this.prisma.category.create({
-      data: dto,
+      data: dto
     });
   }
 
@@ -38,20 +38,20 @@ export class CategoriesService {
       where: {
         name: dto.name,
         type: dto.type,
-        NOT: { id },
-      },
+        NOT: { id }
+      }
     });
     if (duplicate)
       throw new BadRequestException(
-        'Category with same name and type already exists.',
+        'Category with same name and type already exists.'
       );
 
     return this.prisma.category.update({
       where: { id },
       data: {
         name: dto.name,
-        type: dto.type,
-      },
+        type: dto.type
+      }
     });
   }
 

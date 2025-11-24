@@ -6,7 +6,7 @@ import {
   IsDateString,
   IsOptional,
   IsInt,
-  Min,
+  Min
 } from 'class-validator';
 import { TransactionType, TransactionStatus } from '@prisma/client';
 import { Decimal } from '@prisma/client/runtime/library';

@@ -6,12 +6,15 @@ import {
   ParseIntPipe,
   Post,
   Put,
+  UseGuards
 } from '@nestjs/common';
 import { CreatePaymentMethodDto } from './dto/create-payment-method.dto';
-import { PaymentMethodsService } from './payment-methods.service';
 import { UpdatePaymentMethodDto } from './dto/update-payment-method.dto';
+import { PaymentMethodsService } from './payment-methods.service';
+import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
 
 @Controller('payment-methods')
+@UseGuards(JwtAuthGuard)
 export class PaymentMethodsController {
   constructor(private readonly service: PaymentMethodsService) {}
 
@@ -23,7 +26,7 @@ export class PaymentMethodsController {
   @Put(':id')
   update(
     @Param('id', ParseIntPipe) id: number,
-    @Body() dto: UpdatePaymentMethodDto,
+    @Body() dto: UpdatePaymentMethodDto
   ) {
     return this.service.update(id, dto);
   }

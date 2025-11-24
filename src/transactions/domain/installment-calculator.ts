@@ -6,7 +6,7 @@ import { toMoney2 } from './money';
  */
 export function splitIntoInstallments(
   total: Prisma.Decimal,
-  count: number,
+  count: number
 ): Prisma.Decimal[] {
   const n = Math.max(1, count);
   const cents = total.mul(100);

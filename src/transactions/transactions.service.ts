@@ -16,7 +16,7 @@ export class TransactionsService {
     private readonly repo: TransactionRepository,
     private readonly createUC: CreateTransactionUseCase,
     private readonly findUC: FindTransactionsUseCase,
-    private readonly findRecentActivityUC: FindRecentActivityUseCase,
+    private readonly findRecentActivityUC: FindRecentActivityUseCase
   ) {}
 
   async create(dto: CreateTransactionDto) {
@@ -34,11 +34,11 @@ export class TransactionsService {
     const allowedStatus = status === 'CANCELADO' ? undefined : status;
     const result = await this.findUC.execute({
       ...rest,
-      status: allowedStatus,
+      status: allowedStatus
     });
     return {
       ...result,
-      items: result.items.map(toListItemDTO),
+      items: result.items.map(toListItemDTO)
     };
   }
 
@@ -61,7 +61,7 @@ export class TransactionsService {
       from,
       to,
       dto.page || 1,
-      dto.limit || 10,
+      dto.limit || 10
     );
   }
 
@@ -90,7 +90,7 @@ export class TransactionsService {
       ...(dto.paymentMethodId !== undefined
         ? { paymentMethod: { connect: { id: Number(dto.paymentMethodId) } } }
         : {}),
-      updatedAt: new Date(),
+      updatedAt: new Date()
     };
 
     return this.repo.update(id, data);

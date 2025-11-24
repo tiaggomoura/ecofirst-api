@@ -37,7 +37,7 @@ export class CreateTransactionUseCase {
     const paymentMethodId = Number(dto.paymentMethodId);
     if (!Number.isFinite(categoryId) || !Number.isFinite(paymentMethodId)) {
       throw new BadRequestException(
-        'categoryId e paymentMethodId devem ser numéricos',
+        'categoryId e paymentMethodId devem ser numéricos'
       );
     }
 
@@ -58,7 +58,7 @@ export class CreateTransactionUseCase {
       paymentMethodId,
       seriesId,
       installmentNumber: idx + 1,
-      installmentTotal: repeatCount,
+      installmentTotal: repeatCount
     }));
 
     await this.repo.createMany(data);
@@ -72,7 +72,7 @@ export class CreateTransactionUseCase {
     return {
       message: 'Série criada com sucesso',
       seriesId,
-      count: repeatCount,
+      count: repeatCount
     };
   }
 }

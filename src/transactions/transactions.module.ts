@@ -17,8 +17,8 @@ import { FindRecentActivityUseCase } from './use-cases/find-recent-activity.usec
     TransactionRepository,
     CreateTransactionUseCase,
     FindTransactionsUseCase,
-    FindRecentActivityUseCase,
+    FindRecentActivityUseCase
   ],
-  exports: [TransactionsService],
+  exports: [TransactionsService]
 })
 export class TransactionsModule {}

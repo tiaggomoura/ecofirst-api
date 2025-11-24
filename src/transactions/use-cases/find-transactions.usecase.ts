@@ -33,15 +33,15 @@ export class FindTransactionsUseCase {
         ? {
             date: {
               ...(from ? { gte: new Date(from) } : {}),
-              ...(to ? { lte: new Date(to) } : {}),
-            },
+              ...(to ? { lte: new Date(to) } : {})
+            }
           }
-        : {}),
+        : {})
     };
 
     const [items, total] = await Promise.all([
       this.repo.findManyWithFilter(where, skip, take),
-      this.repo.count(where),
+      this.repo.count(where)
     ]);
 
     return {
@@ -49,7 +49,7 @@ export class FindTransactionsUseCase {
       total,
       totalPages: Math.ceil(total / take),
       page,
-      pageSize: take,
+      pageSize: take
     };
   }
 }
